@@ -1,0 +1,32 @@
+name: Build release asset
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble plugin folder
+        run: |
+          mkdir -p build/m7-elementor-cache-purge
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='build' \
+            --exclude='.gitignore' \
+            ./ build/m7-elementor-cache-purge/
+
+      - name: Zip plugin
+        run: cd build && zip -r ../m7-elementor-cache-purge.zip m7-elementor-cache-purge
+
+      - name: Attach zip to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: m7-elementor-cache-purge.zip

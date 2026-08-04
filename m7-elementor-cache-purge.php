@@ -3,7 +3,7 @@
  * Plugin Name: M7 Elementor Cache Purge
  * Plugin URI: https://m7webstudios.com
  * Description: Purges the SiteGround Speed Optimizer cache for a page whenever it is saved in the Elementor editor.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: M7 Web Studios
  * Author URI: https://m7webstudios.com
  * License: GPL v2 or later
@@ -26,8 +26,10 @@ require __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker.php';
 
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
-PucFactory::buildUpdateChecker(
+$m7_ecp_updater = PucFactory::buildUpdateChecker(
 	'https://github.com/m7adam/elementor-sg-cache/',
 	__FILE__,
 	'm7-elementor-cache-purge'
 );
+
+$m7_ecp_updater->getVcsApi()->enableReleaseAssets( '/m7-elementor-cache-purge\.zip$/' );
